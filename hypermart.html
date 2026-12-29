@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>HyperMart, a project by Sukant K</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An online store where one order passes through six staff portals. What it does, its high-level and low-level design, and the small details.">
+<meta name="theme-color" content="#111315">
+<meta property="og:image" content="assets/preview.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HyperMart, a project by Sukant K">
+<meta property="og:description" content="An online store where one order passes through six staff portals. What it does, its high-level and low-level design, and the small details.">
+
+<link rel="preload" href="assets/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/hypermart.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head><body>
+<div id="root" class="rt pg">
+<div class="gw" aria-hidden="true"><canvas data-gl></canvas></div>
+<a class="skip" href="#does">Skip to the content</a>
+<header class="hd"><nav aria-label="Main menu">
+<a href="index.html" style="opacity:1;font-weight:640;margin-right:auto">Sukant K</a>
+<a href="#does" class="hx">How it works</a><a href="#high" class="hx">High-level design</a><a href="#low" class="hx">Low-level design</a><a href="#key" class="hx">One last item</a><a href="#small" class="hx">Small details</a>
+<a href="index.html" class="hm">Home</a></nav><button type="button" data-tog >Pause motion</button>
+</header>
+<div class="rail"><nav aria-label="Parts of this page"><a href="#does" aria-label="How it works"></a><a href="#high" aria-label="High-level design"></a><a href="#low" aria-label="Low-level design"></a><a href="#key" aria-label="One last item"></a><a href="#small" aria-label="Small details"></a></nav></div>
+<main>
+<section id="does" class="sec no sty" data-story style="--c:#0c1613;--a:#e8a04e;--p:none"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<canvas class="tw" data-tale aria-hidden="true"></canvas><img class="tw st" src="assets/t-hyper.webp" alt="" loading="lazy">
+<div data-spot style="position:absolute;left:43%;top:2%;width:55%;height:72%"></div>
+<div class="tx"><h1 style="font-size:clamp(34px,min(5.6vw,calc(var(--vh)*.1)),calc(94*var(--u)))"><span class="mk"><span>HyperMart</span></span></h1>
+<p class="big rv" style="--i:1;margin-top:.6em">An online store where one order passes through six staff portals.</p>
+<ol class="stp rv" style="--i:2" aria-label="How it works, step by step"><li><button type="button" data-go="0"><b>Order.</b> Groceries, fashion, beauty and electronics go into one cart, then the customer checks out.</button></li><li><button type="button" data-go="1"><b>Release.</b> The items are held for 15 minutes while the payment finishes. Then operations releases the order.</button></li><li><button type="button" data-go="2"><b>Pick and weigh.</b> Warehouse staff collect the items. A lighter pack of vegetables costs less.</button></li><li><button type="button" data-go="3"><b>Pack and check.</b> The items are packed, and the order must pass a quality check.</button></li><li><button type="button" data-go="4"><b>Deliver.</b> The customer’s page follows each move live. A <span class="nb">4-digit</span> code closes the order.</button></li><li><button type="button" data-go="5"><b>Return, if needed.</b> The warehouse checks the item, then finance approves and pays the refund.</button></li></ol><div class="gos"><button type="button" data-go="0" aria-label="Step 1: Order.">1</button><button type="button" data-go="1" aria-label="Step 2: Release.">2</button><button type="button" data-go="2" aria-label="Step 3: Pick and weigh.">3</button><button type="button" data-go="3" aria-label="Step 4: Pack and check.">4</button><button type="button" data-go="4" aria-label="Step 5: Deliver.">5</button><button type="button" data-go="5" aria-label="Step 6: Return, if needed.">6</button></div>
+<p class="mu sm rv meta" style="--i:3;margin-top:1.1em">I built the website, the backend and the database during my internship at Rhodnet AI. It runs with test payments for now.</p></div>
+</div></section>
+<section id="high" class="sec dg no" style="--c:#0c1613;--a:#e8a04e;--p:none" data-pic="assets/d-hyper-1.webp -0.6105 -0.3032 1.2637 0.6937"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:35%;top:9%;width:61%;height:84%"></div>
+<div class="lbs"><div class="lb" data-n="0">Customer website<span>React</span></div><div class="lb" data-n="1">Six staff portals<span>React</span></div><div class="lb" data-n="2">Backend<span>FastAPI</span></div><div class="lb" data-n="3">Payments<span>Razorpay, test mode</span></div><div class="lb" data-n="4">Database<span>PostgreSQL</span></div><div class="lb" data-n="5">Worker<span>timed jobs</span></div><div class="lb" data-n="6">Redis<span>live updates</span></div></div>
+<div class="tx"><h2 class="h"><span class="mk"><span>High-level design</span></span></h2>
+<p class="big rv" style="--i:1;margin-top:.7em">Every screen talks to one backend, so all teams see the same order.</p>
+<ul class="pts rv" style="--i:2;margin-top:1.3em"><li><b>Website.</b> React 19, TypeScript, Vite, Tailwind CSS and Zustand.</li><li><b>Backend.</b> FastAPI with async SQLAlchemy and 208 API routes.</li><li><b>Data.</b> PostgreSQL holds 71 tables. Redis carries live updates and the job queue.</li><li><b>Timed jobs.</b> A worker cancels unpaid orders every minute and retries failed refunds.</li><li><b>Live updates.</b> Server-Sent Events push each change to the open pages.</li></ul></div>
+</div></section>
+<section id="low" class="sec dg no" style="--c:#0c1613;--a:#e8a04e;--p:none" data-pic="assets/d-hyper-2.webp -0.6329 -0.3012 1.355 0.6572"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:35%;top:9%;width:61%;height:84%"></div>
+<div class="lbs"><div class="lb" data-n="0">Placed</div><div class="lb" data-n="1">Confirmed</div><div class="lb" data-n="2">Released</div><div class="lb" data-n="3">Picking</div><div class="lb" data-n="4">Picked</div><div class="lb" data-n="5">Packing</div><div class="lb" data-n="6">Quality check</div><div class="lb" data-n="7">Ready to go</div><div class="lb" data-n="8">Partner assigned</div><div class="lb" data-n="9">Handed over</div><div class="lb" data-n="10">Out for delivery</div><div class="lb" data-n="11">Delivered</div><div class="lb s" data-n="12">On hold</div><div class="lb s" data-n="13">Exception</div><div class="lb s" data-n="14">Sent back</div><div class="lb s" data-n="15">Check failed</div><div class="lb s" data-n="16">Delivery failed</div><div class="lb s" data-n="17">Cancelled</div></div>
+<div class="tx"><h2 class="h"><span class="mk"><span>Low-level design</span></span></h2>
+<p class="big rv" style="--i:1;margin-top:.7em">An order has 22 states. This is the main path. Each move is one database transaction:</p>
+<ol class="pts nm rv" style="--i:2;margin-top:1.3em"><li><b>Check the person.</b> Login, role, and whether this task is theirs.</li><li><b>Lock the rows</b> with <code>SELECT … FOR UPDATE</code>, so nobody else changes them.</li><li><b>Check the state.</b> A move that the order’s state doesn’t allow is refused.</li><li><b>Save together:</b> the new state, the stock, the history and the audit log.</li><li><b>Tell the others.</b> After the save, Redis sends the change to open pages.</li></ol></div>
+</div></section>
+<section id="key" class="sec dg no" style="--c:#0c1613;--a:#e8a04e;--p:none" data-pic="assets/d-hyper-3.webp -0.5984 -0.2748 1.2799 0.5416"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:35%;top:9%;width:61%;height:84%"></div>
+<div class="lbs"><div class="lb" data-n="0">First order</div><div class="lb" data-n="1">Second order</div><div class="lb" data-n="2">Stock row<span>locked for one at a time</span></div><div class="lb" data-n="3">Reserved<span>15 minutes</span></div><div class="lb" data-n="4">Out of stock</div></div>
+<div class="tx"><h2 class="h"><span class="mk"><span>Two customers, one last item</span></span></h2>
+<p class="big rv" style="--i:1;margin-top:.7em">Both pay in the same second, but only one packet is left.</p>
+<ul class="pts rv" style="--i:2;margin-top:1.3em"><li><b>Lock.</b> <code>reserve_stock()</code> locks the item’s stock row. The second order has to wait.</li><li><b>Count.</b> Free stock = on hand − reserved − picked − packed − damaged.</li><li><b>Hold.</b> The first order holds the packet for 15 minutes while the payment finishes.</li><li><b>Refuse.</b> The second order sees zero left and gets “Out of stock”.</li><li><b>Proof.</b> A test runs two checkouts at once. One succeeds, the other is refused.</li></ul></div>
+</div></section>
+<section id="small" class="sec fd no" style="--c:#0c1613;--a:#e8a04e;--p:url(assets/HyperMart_small.webp)"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:0;top:-35%;width:100%;height:100%"></div>
+<div class="fc"><h2 class="h"><span class="mk"><span>Small details</span></span></h2>
+<dl class="rv" style="--i:1"><div><dt>Money</dt><dd>Every price is stored in whole paise, so rounding never loses money.</dd></div><div><dt>Weight rule</dt><dd>A pack more than 10% off the ordered weight must be picked again.</dd></div><div><dt>Delivery code</dt><dd>The customer’s 4-digit code closes the order. Five wrong tries lock it.</dd></div><div><dt>Login</dt><dd>Phone code for customers, PIN for floor staff, password for managers. Finance and the super admin also need an authenticator code.</dd></div><div><dt>Permissions</dt><dd>13 staff roles and 42 permissions. Anything not allowed is refused.</dd></div><div><dt>History</dt><dd>The database refuses edits to order history, stock moves and the audit log.</dd></div><div><dt>Tests</dt><dd>100 backend tests pass.</dd></div><div><dt>What went wrong</dt><dd>At first each portal had its own made-up data. I rebuilt them all on one backend.</dd></div></dl>
+<p class="go rv" style="--i:2"><a class="bt" href="eros.html">Next: EROS</a><a class="bt gh" href="index.html#internship">All projects</a></p></div>
+</div></section>
+</main>
+</div>
+
+<script src="js/hypermart.js"></script></body></html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>EROS, a project by Sukant K</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Finds the nearest free ambulance, then a hospital that has said yes. What it does, its high-level and low-level design, and the small details.">
+<meta name="theme-color" content="#111315">
+<meta property="og:image" content="assets/preview.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EROS, a project by Sukant K">
+<meta property="og:description" content="Finds the nearest free ambulance, then a hospital that has said yes. What it does, its high-level and low-level design, and the small details.">
+
+<link rel="preload" href="assets/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/eros.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head><body>
+<div id="root" class="rt pg">
+<div class="gw" aria-hidden="true"><canvas data-gl></canvas></div>
+<a class="skip" href="#does">Skip to the content</a>
+<header class="hd"><nav aria-label="Main menu">
+<a href="index.html" style="opacity:1;font-weight:640;margin-right:auto">Sukant K</a>
+<a href="#does" class="hx">How it works</a><a href="#high" class="hx">High-level design</a><a href="#low" class="hx">Low-level design</a><a href="#key" class="hx">One ambulance</a><a href="#small" class="hx">Small details</a>
+<a href="index.html" class="hm">Home</a></nav><button type="button" data-tog >Pause motion</button>
+</header>
+<div class="rail"><nav aria-label="Parts of this page"><a href="#does" aria-label="How it works"></a><a href="#high" aria-label="High-level design"></a><a href="#low" aria-label="Low-level design"></a><a href="#key" aria-label="One ambulance"></a><a href="#small" aria-label="Small details"></a></nav></div>
+<main>
+<section id="does" class="sec no sty" data-story style="--c:#150d13;--a:#ff7a55;--p:none"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<canvas class="tw" data-tale aria-hidden="true"></canvas><img class="tw st" src="assets/t-eros.webp" alt="" loading="lazy">
+<div data-spot style="position:absolute;left:43%;top:2%;width:55%;height:72%"></div>
+<div class="tx"><h1 style="font-size:clamp(34px,min(5.6vw,calc(var(--vh)*.1)),calc(94*var(--u)))"><span class="mk"><span>EROS</span></span></h1>
+<p class="big rv" style="--i:1;margin-top:.6em">Finds the nearest free ambulance, then a hospital that has said yes.</p>
+<ol class="stp rv" style="--i:2" aria-label="How it works, step by step"><li><button type="button" data-go="0"><b>Call.</b> The patient sends the emergency, the location and a photo.</button></li><li><button type="button" data-go="1"><b>Find a driver.</b> The nearest free driver has 15 seconds. A “no” or silence passes the case to the next one.</button></li><li><button type="button" data-go="2"><b>On the way.</b> The ambulance drives, and the patient follows it on a map.</button></li><li><button type="button" data-go="3"><b>Find a hospital.</b> Full hospitals are left out. The best one is asked while the ambulance is on the road.</button></li><li><button type="button" data-go="4"><b>Pick up.</b> The patient is taken to the hospital that said yes.</button></li><li><button type="button" data-go="5"><b>Admit.</b> One bed comes off the count. The admin sees every case, ambulance and bed.</button></li></ol><div class="gos"><button type="button" data-go="0" aria-label="Step 1: Call.">1</button><button type="button" data-go="1" aria-label="Step 2: Find a driver.">2</button><button type="button" data-go="2" aria-label="Step 3: On the way.">3</button><button type="button" data-go="3" aria-label="Step 4: Find a hospital.">4</button><button type="button" data-go="4" aria-label="Step 5: Pick up.">5</button><button type="button" data-go="5" aria-label="Step 6: Admit.">6</button></div>
+<p class="mu sm rv meta" style="--i:3;margin-top:1.1em">Version 1, built with Vishwa Priyan. About 70% of the final code is mine. It works with test data, and a rebuild is on the way.</p></div>
+</div></section>
+<section id="high" class="sec dg no" style="--c:#150d13;--a:#ff7a55;--p:none" data-pic="assets/d-eros-1.webp -0.6379 -0.3043 1.146 0.7059"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:35%;top:9%;width:61%;height:84%"></div>
+<div class="lbs"><div class="lb" data-n="0">Patient</div><div class="lb" data-n="1">Driver</div><div class="lb" data-n="2">Hospital</div><div class="lb" data-n="3">Admin</div><div class="lb" data-n="4">Server<span>Express and Socket.IO</span></div><div class="lb" data-n="5">Database<span>MySQL</span></div><div class="lb" data-n="6">Timers<span>15 seconds each</span></div></div>
+<div class="tx"><h2 class="h"><span class="mk"><span>High-level design</span></span></h2>
+<p class="big rv" style="--i:1;margin-top:.7em">Four portals share one server. Every change reaches all of them without a reload.</p>
+<ul class="pts rv" style="--i:2;margin-top:1.3em"><li><b>Website.</b> React 19 with Vite. One page for each portal.</li><li><b>Server.</b> Node.js and Express with 31 API routes.</li><li><b>Live updates.</b> Socket.IO sends an event for each case, driver and hospital.</li><li><b>Database.</b> MySQL with four tables: users, emergencies, driver status and hospital beds.</li><li><b>Map.</b> Google Maps shows the driving route to the patient and the hospital.</li></ul></div>
+</div></section>
+<section id="low" class="sec dg no" style="--c:#150d13;--a:#ff7a55;--p:none" data-pic="assets/d-eros-2.webp -0.6288 -0.284 1.2454 0.5771"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:35%;top:9%;width:61%;height:84%"></div>
+<div class="lbs"><div class="lb" data-n="0">New call</div><div class="lb" data-n="3">Nearest driver<span>no answer</span></div><div class="lb" data-n="4">Next driver<span>accepts</span></div><div class="lb s" data-n="5">Farther away</div><div class="lb" data-n="6">Best score<span>asked first</span></div><div class="lb s" data-n="7">Lower score</div><div class="lb s" data-n="8">No free bed<span>left out</span></div></div>
+<div class="tx"><h2 class="h"><span class="mk"><span>Low-level design</span></span></h2>
+<p class="big rv" style="--i:1;margin-top:.7em">Two functions on the server find the driver and then the hospital:</p>
+<ol class="pts nm rv" style="--i:2;margin-top:1.3em"><li><b><code>dispatchDriver()</code></b> sorts the free drivers by straight-line distance.</li><li><b>The nearest is asked</b> and marked “on duty” at that moment. A 15-second timer starts.</li><li><b>No answer?</b> That driver is freed, and the next nearest is asked.</li><li><b><code>dispatchHospital()</code></b> leaves out full hospitals and scores the others.</li><li><b>Score =</b> 100 ÷ (km + 1), plus up to 50 for free beds, up to 50 for ICU beds and 5 per ventilator, minus points for load and slow replies.</li></ol></div>
+</div></section>
+<section id="key" class="sec dg no" style="--c:#150d13;--a:#ff7a55;--p:none" data-pic="assets/d-eros-3.webp -0.5984 -0.3032 1.2728 0.57"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:35%;top:9%;width:61%;height:84%"></div>
+<div class="lbs"><div class="lb" data-n="0">First call</div><div class="lb" data-n="1">Second call</div><div class="lb" data-n="2">Nearest driver<span>available, then on duty</span></div><div class="lb" data-n="3">On the way</div><div class="lb" data-n="4">Next driver<span>asked instead</span></div></div>
+<div class="tx"><h2 class="h"><span class="mk"><span>Two calls, one ambulance</span></span></h2>
+<p class="big rv" style="--i:1;margin-top:.7em">Two people call in the same second, and the same driver is nearest to both.</p>
+<ul class="pts rv" style="--i:2;margin-top:1.3em"><li><b>One update decides.</b> The driver is booked only if the row still says “available”:</li><li><code>UPDATE driver_status SET status = "on_duty" WHERE driver_id = ? AND status = "available"</code></li><li><b>The database lets one win.</b> The other update changes zero rows.</li><li><b>Zero rows means try again.</b> That call moves to the next nearest driver.</li><li><b>Proof.</b> I sent two calls at once, 10 times. There were no double bookings.</li></ul></div>
+</div></section>
+<section id="small" class="sec fd no" style="--c:#150d13;--a:#ff7a55;--p:url(assets/EROS_small.webp)"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:0;top:-35%;width:100%;height:100%"></div>
+<div class="fc"><h2 class="h"><span class="mk"><span>Small details</span></span></h2>
+<dl class="rv" style="--i:1"><div><dt>Login</dt><dd>Passwords are hashed with bcrypt. A login lasts 24 hours.</dd></div><div><dt>Roles</dt><dd>Patient, driver, hospital and admin. Each protected route checks the role.</dd></div><div><dt>Beds</dt><dd>Admitting a patient takes one bed off the count. A discharge gives it back.</dd></div><div><dt>Case steps</dt><dd>Ten saved states, from “pending” to “resolved”.</dd></div><div><dt>Distance</dt><dd>A straight line between two map points. It can be wrong near rivers and one-way roads.</dd></div><div><dt>Test run</dt><dd>One case passed three drivers and two hospitals, and still reached “admitted”.</dd></div><div><dt>What went wrong</dt><dd>In a test, a hospital 0.5 km away with no free ICU bed beat one 2 km away with ten.</dd></div><div><dt>What’s next</dt><dd>The rebuild will send help in two taps and leave out hospitals that can’t treat the patient.</dd></div></dl>
+<p class="go rv" style="--i:2"><a class="bt" href="ayurtrace.html">Next: AyurTrace</a><a class="bt gh" href="index.html#internship">All projects</a></p></div>
+</div></section>
+</main>
+</div>
+
+<script src="js/eros.js"></script></body></html>

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>SFM-GNN+, a project by Sukant K</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Research that spots nine types of network attack and explains every alert. What it does, its high-level and low-level design, and the small details.">
+<meta name="theme-color" content="#111315">
+<meta property="og:image" content="assets/preview.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SFM-GNN+, a project by Sukant K">
+<meta property="og:description" content="Research that spots nine types of network attack and explains every alert. What it does, its high-level and low-level design, and the small details.">
+
+<link rel="preload" href="assets/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sfm-gnn.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head><body>
+<div id="root" class="rt pg">
+<div class="gw" aria-hidden="true"><canvas data-gl></canvas></div>
+<a class="skip" href="#does">Skip to the content</a>
+<header class="hd"><nav aria-label="Main menu">
+<a href="index.html" style="opacity:1;font-weight:640;margin-right:auto">Sukant K</a>
+<a href="#does" class="hx">How it works</a><a href="#high" class="hx">High-level design</a><a href="#low" class="hx">Low-level design</a><a href="#key" class="hx">Shared training</a><a href="#small" class="hx">Small details</a>
+<a href="index.html" class="hm">Home</a></nav><button type="button" data-tog >Pause motion</button>
+</header>
+<div class="rail"><nav aria-label="Parts of this page"><a href="#does" aria-label="How it works"></a><a href="#high" aria-label="High-level design"></a><a href="#low" aria-label="Low-level design"></a><a href="#key" aria-label="Shared training"></a><a href="#small" aria-label="Small details"></a></nav></div>
+<main>
+<section id="does" class="sec no sty" data-story style="--c:#0c1019;--a:#ff7a5e;--p:none"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<canvas class="tw" data-tale aria-hidden="true"></canvas><img class="tw st" src="assets/t-sfm.webp" alt="" loading="lazy">
+<div data-spot style="position:absolute;left:43%;top:2%;width:55%;height:72%"></div>
+<div class="tx"><h1 style="font-size:clamp(34px,min(5.6vw,calc(var(--vh)*.1)),calc(94*var(--u)))"><span class="mk"><span>SFM-GNN+</span></span></h1>
+<p class="big rv" style="--i:1;margin-top:.6em">Research that spots nine types of network attack and explains every alert.</p>
+<ol class="stp rv" style="--i:2" aria-label="How it works, step by step"><li><button type="button" data-go="0"><b>Read the traffic.</b> Each network flow becomes 41 numbers.</button></li><li><button type="button" data-go="1"><b>Sort it.</b> The graph model labels the flow as normal or as one of nine attacks.</button></li><li><button type="button" data-go="2"><b>Filter false alarms.</b> An alert is dropped when the flow looks closer to normal traffic.</button></li><li><button type="button" data-go="3"><b>Explain.</b> The dashboard shows the four features that mattered most.</button></li><li><button type="button" data-go="4"><b>Respond.</b> It writes a network rule that would block the attacker.</button></li><li><button type="button" data-go="5"><b>Train together (simulated).</b> Three test sites share one model without sharing their logs.</button></li></ol><div class="gos"><button type="button" data-go="0" aria-label="Step 1: Read the traffic.">1</button><button type="button" data-go="1" aria-label="Step 2: Sort it.">2</button><button type="button" data-go="2" aria-label="Step 3: Filter false alarms.">3</button><button type="button" data-go="3" aria-label="Step 4: Explain.">4</button><button type="button" data-go="4" aria-label="Step 5: Respond.">5</button><button type="button" data-go="5" aria-label="Step 6: Train together (simulated).">6</button></div>
+<p class="mu sm rv meta" style="--i:3;margin-top:1.1em">Built equally by four of us: Sabeek E, Shivamailan M, Vishwa Priyan V T and me. Guided by Ms. C. Divya Gowri.</p></div>
+</div></section>
+<section id="high" class="sec dg no" style="--c:#0c1019;--a:#ff7a5e;--p:none" data-pic="assets/d-sfm-1.webp -0.6613 -0.3813 1.3073 0.6815"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:35%;top:9%;width:61%;height:84%"></div>
+<div class="lbs"><div class="lb" data-n="0">Network flows<span>41 numbers each</span></div><div class="lb" data-n="1">Graph builder</div><div class="lb" data-n="2">Model<span>graph attention</span></div><div class="lb" data-n="3">Alert filter</div><div class="lb" data-n="4">Explanation<span>top four features</span></div><div class="lb" data-n="5">Block rule<span>OpenFlow 1.3</span></div><div class="lb" data-n="6">Dashboard<span>FastAPI, WebSocket</span></div></div>
+<div class="tx"><h2 class="h"><span class="mk"><span>High-level design</span></span></h2>
+<p class="big rv" style="--i:1;margin-top:.7em">Each network flow goes through one pipeline and ends on a live dashboard.</p>
+<ul class="pts rv" style="--i:2;margin-top:1.3em"><li><b>Input.</b> Replayed test data or real Windows connections, as 41 numbers per flow.</li><li><b>Model.</b> A graph neural network written in plain PyTorch.</li><li><b>Filter.</b> It compares each alert with the usual pattern of that attack.</li><li><b>Explain and respond.</b> Top four features, and an OpenFlow rule that drops the traffic.</li><li><b>Dashboard.</b> FastAPI sends every result over a WebSocket.</li></ul></div>
+</div></section>
+<section id="low" class="sec dg no" style="--c:#0c1019;--a:#ff7a5e;--p:none" data-pic="assets/d-sfm-2.webp -0.6237 -0.2901 1.1572 0.5629"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:35%;top:9%;width:61%;height:84%"></div>
+<div class="lbs"><div class="lb" data-n="0">41 inputs</div><div class="lb" data-n="1">Attention 1<span>4 heads</span></div><div class="lb" data-n="2">Attention 2<span>4 heads</span></div><div class="lb" data-n="3">64 numbers<span>used by the filter</span></div><div class="lb" data-n="4">10 classes<span>normal and 9 attacks</span></div></div>
+<div class="tx"><h2 class="h"><span class="mk"><span>Low-level design</span></span></h2>
+<p class="big rv" style="--i:1;margin-top:.7em">The model turns 41 numbers into 64, then picks one of ten classes. It has 148,298 parameters.</p>
+<ul class="pts rv" style="--i:2;margin-top:1.3em"><li><b>Four node types.</b> Process, file, socket and flow, joined by six directed links.</li><li><b>Two attention layers.</b> Each has 4 heads, with separate attention for each link type.</li><li><b>Inside a layer.</b> Average the messages, add the node’s own value, then LayerNorm and GELU.</li><li><b>Filter.</b> Distance to each class centre. The radius covers 95% of that class.</li><li><b>Unsure alerts.</b> Far from that attack’s pattern and under 75% sure? Marked suspicious, not blocked.</li></ul></div>
+</div></section>
+<section id="key" class="sec dg no" style="--c:#0c1019;--a:#ff7a5e;--p:none" data-pic="assets/d-sfm-3.webp -0.6268 -0.2657 1.1856 0.6714"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:35%;top:9%;width:61%;height:84%"></div>
+<div class="lbs"><div class="lb" data-n="0">Site 1</div><div class="lb" data-n="1">Site 2</div><div class="lb" data-n="2">Site 3</div><div class="lb" data-n="3">Server<span>sees only the total</span></div><div class="lb" data-n="4">Shared model</div></div>
+<div class="tx"><h2 class="h"><span class="mk"><span>One model, no shared logs</span></span></h2>
+<p class="big rv" style="--i:1;margin-top:.7em">Three sites train one model, but no site shows its data. This part is a simulation for now.</p>
+<ul class="pts rv" style="--i:2;margin-top:1.3em"><li><b>Pairs agree on a secret</b> with a Diffie–Hellman key exchange.</li><li><b>Each secret becomes noise.</b> One site adds it, and the other subtracts it.</li><li><b>Each site sends its update</b> hidden under that noise, with the size of the update.</li><li><b>The server adds them up.</b> The noise cancels out, so only the total is visible.</li><li><b>The limit.</b> Each site reports its own size, so a dishonest site can still lie.</li></ul></div>
+</div></section>
+<section id="small" class="sec fd no" style="--c:#0c1019;--a:#ff7a5e;--p:url(assets/SFM-GNN_small.webp)"><canvas class="cv" aria-hidden="true"></canvas><div class="pin">
+<div data-spot style="position:absolute;left:0;top:-35%;width:100%;height:100%"></div>
+<div class="fc"><h2 class="h"><span class="mk"><span>Small details</span></span></h2>
+<dl class="rv" style="--i:1"><div><dt>Result</dt><dd>92.58% accuracy and a 0.9255 F1-score on 40,000 flows kept out of training.</dd></div><div><dt>Training data</dt><dd>2.95 million flows, trained on a laptop graphics card with 6 GB of memory.</dd></div><div><dt>Rare attacks</dt><dd>We kept every ransomware, man-in-the-middle and backdoor flow, so the model could learn them.</dd></div><div><dt>Block rule</dt><dd>It drops the attacker’s traffic. A button on the dashboard releases it.</dd></div><div><dt>Weak spot</dt><dd>Man-in-the-middle: only 43% caught in our sample. Most of the rest was called DoS.</dd></div><div><dt>The graph</dt><dd>The links between traffic and programs are placeholders until we have both from the same machines.</dd></div><div><dt>What went wrong</dt><dd>After the server refused a bad update, the noise no longer cancelled out.</dd></div><div><dt>What’s next</dt><dd>Real training on each site, and real links between programs and traffic.</dd></div></dl>
+<p class="go rv" style="--i:2"><a class="bt" href="hypermart.html">Next: HyperMart</a><a class="bt gh" href="index.html#internship">All projects</a></p></div>
+</div></section>
+</main>
+</div>
+
+<script src="js/sfm-gnn.js"></script></body></html>
