@@ -35,8 +35,8 @@ html{color-scheme:dark;scrollbar-color:#4a5054 #111315;scroll-snap-type:y mandat
 @media (prefers-reduced-motion:reduce){.rv,.rf,.nt,.mk>span,.shot,.gw canvas,.lk,.bt,.rail a::before,.pin::before,.co h2,.sl b,.pl b,.subs button,.subs li>p{transition:none!important}}
 @media (min-width:2200px){.rt{--u:calc(100vw/1920)}.rail nav{transform:scale(1.35)}}@media (min-width:3000px){.rail nav{transform:scale(1.9)}}
 .lbs{display:none}
-.rt #top .pin::before{display:none!important}.hot{--hot:#d92f0a}.hot .pin{background:var(--hot)!important;overflow:hidden}.tw{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none}.me2{position:absolute;z-index:0;left:33%;bottom:0;height:100%;width:auto;aspect-ratio:1;max-width:none}
-.rt .tx.hero{max-width:36vw}.rt .hero h1{font-size:clamp(40px,min(4.6vw,calc(var(--vh)*.09)),calc(88*var(--u)))}.rt .hero p,.rt .hero .mu{color:#fff}.rt .hero .gh{background:#0000004d;color:#fff}.rt .hero .bt:not(.gh){background:#fff;color:#14100c}
-.at-top .hd::before{opacity:0}.at-top .hd a,.at-top .hd button{color:#fff;opacity:1}.at-top .rail nav::before{background:#ffffff80}.hd::before{transition:opacity .4s}
+.rt #top .pin::before{display:none!important}.hot{--hot:#0a1a23}.hot .pin{background:var(--hot)!important;overflow:hidden}.tw{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;pointer-events:none}.me2{position:absolute;z-index:0;left:33%;bottom:0;height:100%;width:auto;aspect-ratio:1;max-width:none}
+.rt .tx.hero{max-width:36vw}.rt .hero h1{font-size:clamp(40px,min(4.6vw,calc(var(--vh)*.09)),calc(88*var(--u)))}
+.at-top .hd::before{opacity:0}.hd::before{transition:opacity .4s}
 @media (min-width:820px) and (max-aspect-ratio:8/5) and (max-height:2600px){.rt .tx.hero{max-width:29vw}.rt .hero .bt{padding-left:1.1em;padding-right:1.1em}}
 @media (max-width:819px) and (orientation:portrait),(max-width:819px) and (min-height:600px),(max-width:1200px) and (max-aspect-ratio:1/1) and (max-height:2600px){.rt .tx.hero{max-width:none}.rt .hero h1{font-size:clamp(40px,12.5vw,104px)}.me2{left:0;top:54px;bottom:auto;width:100%;height:auto}}
